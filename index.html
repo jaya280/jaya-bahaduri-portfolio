@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jaya Bahaduri portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Jaya Bahaduri, a content writer and instructional designer with an MSc in Microbiology. Visitors choose a type of work from an illustrated petri dish or filter buttons, open patient guides, research, e-learning, videos and a podcast, and copy the contact email. Pink, violet and amber lab-stain colours. Also called a writer portfolio or online resume.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#150b2b);--ink:light-dark(#24124d,#f6eefc);--soft:light-dark(#5a4a7d,#c6b6dc);
+--pink:light-dark(#ffc4d6,#2a1550);--panel:light-dark(#f6effb,#22123f);--line:light-dark(#d9cbe8,#43306b);
+--violet:#40237f;--rose:#ff86a6;--amber:#ffb52e;--dark:#24124d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Rethink Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1{font-size:clamp(38px,5.4vw,64px);line-height:1.03;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.08;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h3{font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+a{color:inherit}a,button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:8px}
+.in{max-width:1240px;margin:auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;z-index:9;background:var(--amber);color:var(--dark);padding:10px 16px}
+header{position:sticky;top:0;z-index:5;background:var(--pink);padding:0 max(5vw,16px)}
+header .in{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
+header b{font-weight:800;font-size:18px;white-space:nowrap}
+nav{display:flex;gap:4px}nav a{padding:10px 12px;min-height:44px;display:flex;align-items:center;text-decoration:none;font-weight:600;font-size:16px;border-radius:99px}
+nav a:hover{background:var(--ink);color:var(--bg)}
+#top{background:var(--pink);padding-top:clamp(16px,3vw,40px)}
+#top .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+#top p{margin:22px 0 28px;font-size:19px;max-width:34em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:99px;border:2px solid var(--ink);background:none;color:var(--ink);font:600 16px/1.2 "Rethink Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn.full{background:var(--ink);color:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+#dish{width:100%;max-width:600px;display:block;margin:auto}
+#dish a{cursor:pointer}#dish .c{transform-box:fill-box;transform-origin:center;transition:transform .25s cubic-bezier(.3,1.6,.6,1)}
+#dish a:hover .c,#dish a:focus .c{transform:scale(1.06)}#dish a:focus{outline:none}#dish a:focus .b{stroke:#fff;stroke-width:6}
+#dish text{font-weight:800;font-size:27px;fill:#24124d;text-anchor:middle;pointer-events:none}#dish .n{font-weight:600;font-size:23px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:32px}
+.head p{max-width:36em;color:var(--soft);margin-top:12px}
+#filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+#filters button{min-height:44px;padding:8px 18px;border-radius:99px;border:2px solid var(--line);background:none;color:var(--ink);font:600 16px/1.2 "Rethink Sans",system-ui,sans-serif;cursor:pointer}
+#filters button:hover{border-color:var(--ink)}#filters [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.card{grid-column:span 2;display:flex;flex-direction:column;border-radius:24px;padding:26px;background:var(--panel);text-decoration:none;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}.card.big{grid-column:span 3;padding:clamp(26px,3vw,40px)}.card.big h3{font-size:clamp(25px,2.6vw,32px)}
+.card[hidden]{display:none}
+.violet{background:var(--violet);color:#fff}.amber{background:var(--amber);color:var(--dark)}.rose{background:var(--rose);color:var(--dark)}
+.kind{font-weight:600;font-size:15px;margin-bottom:10px}.card p{margin-top:12px}
+.path{margin:18px 0 0;font-size:16px;line-height:1.35}
+.path li{position:relative;padding:0 0 13px 24px}
+.path li::before{content:"";position:absolute;left:0;top:4px;width:12px;height:12px;border-radius:50%;background:var(--rose)}
+.path li:not(:last-child)::after{content:"";position:absolute;left:5px;top:16px;bottom:-4px;width:2px;background:var(--line)}
+.path li:last-child::before{background:var(--amber)}
+.facts{display:grid;gap:10px;margin-top:18px}.facts li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px}.facts b{font-weight:600}
+.go{margin-top:auto;padding-top:22px;font-weight:800;display:flex;align-items:center;gap:8px}.go svg{width:20px;transition:transform .2s}.card:hover .go svg{transform:translateX(5px)}
+.play{width:56px;height:56px;margin-bottom:18px}
+#path{background:var(--violet);color:#fff}
+.job{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:12px 48px;padding:30px 0;border-top:2px solid #7a5cc0}
+.job span{display:block;margin-top:6px;color:#ffc4d6;font-weight:500}.job li{padding-left:22px;position:relative;margin-bottom:10px}
+.job li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--amber)}
+#about .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
+#about img{width:100%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:14px solid var(--rose);display:block}
+#about p{margin-top:18px;max-width:38em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;margin-top:36px}.two h3{font-size:19px;margin-bottom:8px}.two li,.two p{color:var(--soft);font-size:16px;margin:0 0 8px}
+#contact{background:var(--amber);color:var(--dark)}#contact .btn{border-color:var(--dark);color:var(--dark)}#contact .full{background:var(--dark);color:#fff}
+#mail{display:block;font-weight:800;font-size:clamp(19px,3.6vw,40px);margin:18px 0 26px;overflow-wrap:anywhere;letter-spacing:-.02em;user-select:all}
+#contact small{display:block;margin-top:34px;font-size:15px}
+@media(max-width:900px){.card,.card.big{grid-column:span 3}}
+@media(max-width:680px){#top .in,#about .in,.job{grid-template-columns:minmax(0,1fr)}#cards{grid-template-columns:minmax(0,1fr)}.card,.card.big{grid-column:auto}
+nav a{padding:10px 8px;font-size:15px}nav a.x{display:none}#about img{max-width:260px}#dish{max-width:440px}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:400px){header b{font-size:16px}.facts li{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<a class="skip" href="#work">Skip to work</a>
+<header><div class="in"><b>Jaya Bahaduri</b><nav aria-label="Main"><a href="#work">Work</a><a class="x" href="#path">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header>
+<main>
+<section id="top" class="band"><div class="in">
+<div><h1>I turn medical science into words people understand.</h1>
+<p>Content writer and instructional designer with an MSc in Microbiology and 2+ years of experience in articles, patient guides, scripts and e-learning.</p>
+<div class="row"><a class="btn full" href="#work">See my work</a><a class="btn" href="#contact">Contact me</a></div></div>
+<svg id="dish" viewBox="0 0 600 600" role="group" aria-label="A petri dish. Each colony opens one type of work.">
+<circle cx="312" cy="318" r="272" fill="#24124d" opacity=".18"/>
+<circle cx="300" cy="300" r="284" fill="#fff"/><circle cx="300" cy="300" r="284" fill="none" stroke="#24124d" stroke-width="5"/>
+<circle cx="300" cy="300" r="260" fill="#40237f"/><path d="M58 300a242 242 0 0 1 150-224" fill="none" stroke="#8d6fd6" stroke-width="10" stroke-linecap="round"/>
+<g id="dots"></g><g id="cols"></g></svg>
+</div></section>
+
+<section id="work" class="band"><div class="in">
+<div class="head"><div><h2>Selected work</h2><p>The cost and health guides show the order in which they answer the reader’s questions.</p></div></div>
+<div id="filters" role="group" aria-label="Filter work by type"></div>
+<div id="cards" aria-live="polite"></div></div></section>
+
+<section id="path" class="band"><div class="in"><h2 style="margin-bottom:32px">Experience</h2><div id="jobs"></div></div></section>
+
+<section id="about" class="band"><div class="in"><img src="photo.jpg" alt="Portrait of Jaya Bahaduri" width="640" height="640">
+<div><h2>From the lab to the page</h2>
+<p>I studied microbiology at the University of Delhi, contributed to a published systematic review, and then moved into healthcare content. I write in plain language and check the information behind it.</p>
+<div class="two" id="facts"></div></div></div></section>
+
+<section id="contact" class="band"><div class="in"><h2>Have a topic that needs clear words?</h2>
+<a id="mail" href="mailto:jayabahaduri2244@gmail.com">jayabahaduri2244@gmail.com</a>
+<div class="row"><button class="btn full" id="copy" type="button">Copy email</button><a class="btn" href="https://www.linkedin.com/in/jayabahaduri2218">Open LinkedIn</a></div>
+<small>Based in Noida, India.</small></div></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const types={all:'All work',guide:'Patient guides',research:'Research',learn:'E-learning',video:'Video and podcast'};
+const work=[
+{t:'learn',big:1,c:'violet',k:'E-learning, self-initiated project',h:'The Clinical Quest',p:'A gamified, self-paced module that makes knowledge reinforcement more engaging for healthcare students.',
+ f:[['My role','Designed and developed the module'],['Approach','Points-based score, different question formats, and feedback for right and wrong answers'],['Learning','Questions structured with Bloom’s Taxonomy'],['Built in','Articulate Storyline 360']],g:'Play the module',u:'https://360.eu.articulate.com/review/content/e11569a6-9f89-4e8d-a517-90797dbbb84c/review'},
+{t:'research',big:1,c:'amber',k:'Published research',h:'Micronutrient deficiency in India: a systematic review and meta-analysis',p:'Published in the Journal of Nutritional Science.',
+ f:[['My role','Contributor, with the CSIR Summer Research training team'],['Supervisor','Dr. Venkatesh U, AIIMS Gorakhpur'],['Institute','CSIR-NEIST (remote)']],g:'Read the paper',u:'https://www.cambridge.org/core/journals/journal-of-nutritional-science/article/micronutrients-deficiency-in-india-a-systematic-review-and-metaanalysis/6C38438243F4AE6748E6968C638D60C2'},
+{t:'guide',k:'Medsurge India',h:'Breast density and your mammogram report',s:['What are the types of breast tissue?','What do the density categories mean?','Does density raise cancer risk?','Do I need more screening?','Key takeaways'],u:'https://medsurgeindia.com/breast-density-and-your-mammogram-report/'},
+{t:'guide',k:'Medsurge India',h:'Astrocytoma treatment cost in India',s:['What is astrocytoma?','What does treatment cost?','What are the signs and causes?','How is it diagnosed and treated?','Common questions'],u:'https://medsurgeindia.com/cost/astrocytoma-treatment-cost-in-india/'},
+{t:'guide',k:'Medsurge India',h:'Spina bifida treatment cost in India',s:['What is spina bifida?','What are the types?','What changes the cost?','How is it treated?','Common questions'],u:'https://medsurgeindia.com/cost/spina-bifida-treatment-cost-in-india/'},
+{t:'guide',k:'BMT Clinic',h:'Bone marrow transplant cost in India',s:['What does it cost in each city?','What changes the cost?','What are the types?','Who may need one?','How do I prepare?'],u:'https://bmtclinic.com/treatment/cost-of-bone-marrow-transplant-in-india/'},
+{t:'guide',k:'Dr. N. K. Magu',h:'Limb lengthening surgery cost in India',s:['What is the surgery?','What is it for?','What does it cost?','How is it done?','Common questions'],u:'https://drnkmagu.com/treatment/limb-lengthening-cost-surgery-in-india'},
+{t:'guide',k:'Medsurge India',h:'Top 10 neurologists in India',p:'A list page that introduces ten neurologists, one by one, for readers who are looking for a specialist.',g:'Read the list',u:'https://medsurgeindia.com/top-10-neurologist-in-india/'},
+{t:'video',c:'rose',k:'Video',h:'Epilepsy',g:'Watch on YouTube',u:'https://youtu.be/BHo3UkI2-H8'},
+{t:'video',c:'rose',k:'Video',h:'Limb lengthening surgery',g:'Watch on YouTube',u:'https://youtu.be/s2qK-Wv7zFY'},
+{t:'video',c:'rose',k:'Podcast',h:'Cost of IVF in India',g:'Listen on YouTube',u:'https://youtu.be/vzgWWzG7vhc'}];
+$('cards').innerHTML=work.map(w=>`<a class="card ${w.big?'big':''} ${w.c||''}" data-t="${w.t}" href="${w.u}">${w.t=='video'?'<svg class="play" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#24124d"/><path d="M22 17l18 11-18 11z" fill="#ffb52e"/></svg>':''}<span class="kind">${w.k}</span><h3>${w.h}</h3>${w.p?`<p>${w.p}</p>`:''}${w.f?`<ul class="facts">${w.f.map(f=>`<li><b>${f[0]}</b><span>${f[1]}</span></li>`).join('')}</ul>`:''}${w.s?`<ol class="path">${w.s.map(s=>`<li>${s}</li>`).join('')}</ol>`:''}<span class="go">${w.g||'Read the guide'} ${arrow}</span></a>`).join('');
+$('filters').innerHTML=Object.entries(types).map(([k,v])=>`<button type="button" id="f-${k}" data-f="${k}" aria-pressed="${k=='all'}">${v}</button>`).join('');
+const pick=f=>{for(const b of $('filters').children)b.setAttribute('aria-pressed',b.dataset.f==f);for(const c of $('cards').children)c.hidden=f!='all'&&c.dataset.t!=f};
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.f)});
+const n=t=>work.filter(w=>w.t==t).length;
+const cols=[['guide',210,225,122,'#ffc4d6',['Patient','guides']],['video',392,390,102,'#ff86a6',['Video and','podcast']],['learn',412,180,86,'#ffb52e',['E-learning']],['research',203,430,82,'#fff',['Research']]];
+$('cols').innerHTML=cols.map(([t,x,y,r,c,l])=>`<a href="#work" data-f="${t}" aria-label="${types[t]}, ${n(t)}"><g class="c"><circle cx="${x+5}" cy="${y+8}" r="${r}" fill="#24124d" opacity=".5"/><circle class="b" cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x}" cy="${y}" r="${r-11}" fill="none" stroke="#24124d" stroke-opacity=".16" stroke-width="4"/><circle cx="${x}" cy="${y}" r="${r-22}" fill="#fff" opacity=".18"/>${l.map((s,i)=>`<text x="${x}" y="${y+(i-l.length/2)*30+18}">${s}</text>`).join('')}<text class="n" x="${x}" y="${y+l.length*15+20}">${n(t)}</text></g></a>`).join('');
+$('dots').innerHTML=[[300,85,14,'#ff86a6'],[335,112,8,'#ffb52e'],[86,350,15,'#ffb52e'],[112,378,8,'#ffc4d6'],[304,502,16,'#ffc4d6'],[338,526,7,'#fff'],[518,268,13,'#ffc4d6'],[528,304,7,'#ff86a6'],[88,410,6,'#fff']].map(d=>`<circle cx="${d[0]}" cy="${d[1]}" r="${d[2]}" fill="${d[3]}"/>`).join('');
+$('cols').addEventListener('click',e=>{const a=e.target.closest('a');if(a)pick(a.dataset.f)});
+$('jobs').innerHTML=[
+['Senior Associate, Content & Pedagogy','Virohan Private Limited','Jul 2026 – Nov 2026',['Developed curriculum structure and subject-wise content for a course for allied healthcare professionals.','Wrote video scripts that turned complex healthcare topics into clear lessons.','Worked with video editors and internal teams from development to quality review.']],
+['Web Content Writer','Freelance','Apr 2026 – Jul 2026',['Planned and wrote SEO blogs and website pages around search intent.','Created landing pages shaped by audience behaviour and business goals.','Managed Reddit and Quora communities.']],
+['Content Writer & Social Media Specialist','Medsurge India','Sep 2024 – Apr 2026',['Wrote SEO blogs and website content for three healthcare brands.','Created landing pages that explained medical topics in plain language.','Wrote podcast scripts, social media content, marketing copy and eBooks.']]
+].map(j=>`<article class="job"><div><h3>${j[0].replace('&','&amp;')}</h3><span>${j[1]}<br>${j[2]}</span></div><ul>${j[3].map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+$('facts').innerHTML=[
+['Education',['MSc Microbiology, University of Delhi, 2024','BSc (Honours) Microbiology, Shaheed Rajguru College of Applied Sciences for Women, 2022']],
+['Writing and SEO',['Articles, medical and healthcare content, landing pages, social media, scripts','Keyword research and on-page SEO']],
+['Learning design',['Storyboarding, learning objectives, assessments, microlearning','ADDIE, SAM, Bloom’s Taxonomy, Kirkpatrick Model']],
+['Tools',['Articulate Storyline 360, Rise 360, Camtasia, Vyond','Figma, Canva, WordPress, Notion, PowerPoint, Excel']]
+].map(f=>`<div><h3>${f[0]}</h3><ul>${f[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+$('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('jayabahaduri2244@gmail.com');e.target.textContent='Email copied'}catch{getSelection().selectAllChildren($('mail'));e.target.textContent='Email selected, press copy'}setTimeout(()=>e.target.textContent='Copy email',2500)});
+}
+</script></body></html>
