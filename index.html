@@ -53,6 +53,7 @@ nav a:hover{background:var(--ink);color:var(--bg)}
 .path li::before{content:"";position:absolute;left:0;top:4px;width:12px;height:12px;border-radius:50%;background:var(--rose)}
 .path li:not(:last-child)::after{content:"";position:absolute;left:5px;top:16px;bottom:-4px;width:2px;background:var(--line)}
 .path li:last-child::before{background:var(--amber)}
+.violet .path li::after{background:#7a5cc0!important}.amber .path li::before{background:var(--violet)}.amber .path li::after{background:#c98508!important}.amber .path li:last-child::before{background:var(--dark)}
 .facts{display:grid;gap:10px;margin-top:18px}.facts li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px}.facts b{font-weight:600}
 .go{margin-top:auto;padding-top:22px;font-weight:800;display:flex;align-items:center;gap:8px}.go svg{width:20px;transition:transform .2s}.card:hover .go svg{transform:translateX(5px)}
 .play{width:56px;height:56px;margin-bottom:18px}
@@ -77,8 +78,8 @@ nav a{padding:10px 8px;font-size:15px}nav a.x{display:none}#about img{max-width:
 <header><div class="in"><b>Jaya Bahaduri</b><nav aria-label="Main"><a href="#work">Work</a><a class="x" href="#path">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header>
 <main>
 <section id="top" class="band"><div class="in">
-<div><h1>I turn medical science into words people understand.</h1>
-<p>Content writer and instructional designer with an MSc in Microbiology and 2+ years of experience in articles, patient guides, scripts and e-learning.</p>
+<div><h1 id="h1">I turn medical science into words people understand.</h1>
+<p id="intro">Content writer and instructional designer with an MSc in Microbiology and 2+ years of experience in articles, patient guides, scripts and e-learning.</p>
 <div class="row"><a class="btn full" href="#work">See my work</a><a class="btn" href="#contact">Contact me</a></div></div>
 <svg id="dish" viewBox="0 0 600 600" role="group" aria-label="A petri dish. Each colony opens one type of work.">
 <circle cx="312" cy="318" r="272" fill="#24124d" opacity=".18"/>
@@ -95,11 +96,11 @@ nav a{padding:10px 8px;font-size:15px}nav a.x{display:none}#about img{max-width:
 <section id="path" class="band"><div class="in"><h2 style="margin-bottom:32px">Experience</h2><div id="jobs"></div></div></section>
 
 <section id="about" class="band"><div class="in"><img src="photo.jpg" alt="Portrait of Jaya Bahaduri" width="640" height="640">
-<div><h2>From the lab to the page</h2>
-<p>I studied microbiology at the University of Delhi, contributed to a published systematic review, and then moved into healthcare content. I write in plain language and check the information behind it.</p>
+<div><h2 id="ah">From the lab to the page</h2>
+<p id="at">I studied microbiology at the University of Delhi, contributed to a published systematic review, and then moved into healthcare content. I write in plain language and check the information behind it.</p>
 <div class="two" id="facts"></div></div></div></section>
 
-<section id="contact" class="band"><div class="in"><h2>Have a topic that needs clear words?</h2>
+<section id="contact" class="band"><div class="in"><h2 id="ch">Have a topic that needs clear words?</h2>
 <a id="mail" href="mailto:jayabahaduri2244@gmail.com">jayabahaduri2244@gmail.com</a>
 <div class="row"><button class="btn full" id="copy" type="button">Copy email</button><a class="btn" href="https://www.linkedin.com/in/jayabahaduri2218">Open LinkedIn</a></div>
 <small>Based in Noida, India.</small></div></section>
@@ -107,28 +108,38 @@ nav a{padding:10px 8px;font-size:15px}nav a.x{display:none}#about img{max-width:
 <script>
 {
 const $=i=>document.getElementById(i);
+const v=window.VIEW||{};
+for(const i of ['h1','intro','ah','at','ch'])if(v[i])$(i).textContent=v[i];
 const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-const types={all:'All work',guide:'Patient guides',research:'Research',learn:'E-learning',video:'Video and podcast'};
-const work=[
-{t:'learn',big:1,c:'violet',k:'E-learning, self-initiated project',h:'The Clinical Quest',p:'A gamified, self-paced module that makes knowledge reinforcement more engaging for healthcare students.',
+const names={guide:'Patient guides',research:'Research',learn:'E-learning',video:'Video and podcast',...v.names};
+const kinds=v.kinds||['guide','research','learn','video'];
+const types={all:'All work',...Object.fromEntries(kinds.map(k=>[k,names[k]]))};
+let work=[
+{t:'learn',k:'E-learning, self-initiated project',id:'quest',h:'The Clinical Quest',p:'A gamified, self-paced module that makes knowledge reinforcement more engaging for healthcare students.',
  f:[['My role','Designed and developed the module'],['Approach','Points-based score, different question formats, and feedback for right and wrong answers'],['Learning','Questions structured with Bloom’s Taxonomy'],['Built in','Articulate Storyline 360']],g:'Play the module',u:'https://360.eu.articulate.com/review/content/e11569a6-9f89-4e8d-a517-90797dbbb84c/review'},
-{t:'research',big:1,c:'amber',k:'Published research',h:'Micronutrient deficiency in India: a systematic review and meta-analysis',p:'Published in the Journal of Nutritional Science.',
+{t:'research',k:'Published research',id:'review',h:'Micronutrient deficiency in India: a systematic review and meta-analysis',p:'Published in the Journal of Nutritional Science.',
  f:[['My role','Contributor, with the CSIR Summer Research training team'],['Supervisor','Dr. Venkatesh U, AIIMS Gorakhpur'],['Institute','CSIR-NEIST (remote)']],g:'Read the paper',u:'https://www.cambridge.org/core/journals/journal-of-nutritional-science/article/micronutrients-deficiency-in-india-a-systematic-review-and-metaanalysis/6C38438243F4AE6748E6968C638D60C2'},
-{t:'guide',k:'Medsurge India',h:'Breast density and your mammogram report',s:['What are the types of breast tissue?','What do the density categories mean?','Does density raise cancer risk?','Do I need more screening?','Key takeaways'],u:'https://medsurgeindia.com/breast-density-and-your-mammogram-report/'},
-{t:'guide',k:'Medsurge India',h:'Astrocytoma treatment cost in India',s:['What is astrocytoma?','What does treatment cost?','What are the signs and causes?','How is it diagnosed and treated?','Common questions'],u:'https://medsurgeindia.com/cost/astrocytoma-treatment-cost-in-india/'},
-{t:'guide',k:'Medsurge India',h:'Spina bifida treatment cost in India',s:['What is spina bifida?','What are the types?','What changes the cost?','How is it treated?','Common questions'],u:'https://medsurgeindia.com/cost/spina-bifida-treatment-cost-in-india/'},
-{t:'guide',k:'BMT Clinic',h:'Bone marrow transplant cost in India',s:['What does it cost in each city?','What changes the cost?','What are the types?','Who may need one?','How do I prepare?'],u:'https://bmtclinic.com/treatment/cost-of-bone-marrow-transplant-in-india/'},
-{t:'guide',k:'Dr. N. K. Magu',h:'Limb lengthening surgery cost in India',s:['What is the surgery?','What is it for?','What does it cost?','How is it done?','Common questions'],u:'https://drnkmagu.com/treatment/limb-lengthening-cost-surgery-in-india'},
-{t:'guide',k:'Medsurge India',h:'Top 10 neurologists in India',p:'A list page that introduces ten neurologists, one by one, for readers who are looking for a specialist.',g:'Read the list',u:'https://medsurgeindia.com/top-10-neurologist-in-india/'},
-{t:'video',c:'rose',k:'Video',h:'Epilepsy',g:'Watch on YouTube',u:'https://youtu.be/BHo3UkI2-H8'},
-{t:'video',c:'rose',k:'Video',h:'Limb lengthening surgery',g:'Watch on YouTube',u:'https://youtu.be/s2qK-Wv7zFY'},
-{t:'video',c:'rose',k:'Podcast',h:'Cost of IVF in India',g:'Listen on YouTube',u:'https://youtu.be/vzgWWzG7vhc'}];
+{t:'guide',k:'Medsurge India',id:'breast',h:'Breast density and your mammogram report',s:['What are the types of breast tissue?','What do the density categories mean?','Does density raise cancer risk?','Do I need more screening?','Key takeaways'],u:'https://medsurgeindia.com/breast-density-and-your-mammogram-report/'},
+{t:'guide',k:'Medsurge India',id:'astro',h:'Astrocytoma treatment cost in India',s:['What is astrocytoma?','What does treatment cost?','What are the signs and causes?','How is it diagnosed and treated?','Common questions'],u:'https://medsurgeindia.com/cost/astrocytoma-treatment-cost-in-india/'},
+{t:'guide',k:'Medsurge India',id:'spina',h:'Spina bifida treatment cost in India',s:['What is spina bifida?','What are the types?','What changes the cost?','How is it treated?','Common questions'],u:'https://medsurgeindia.com/cost/spina-bifida-treatment-cost-in-india/'},
+{t:'guide',k:'BMT Clinic',id:'marrow',h:'Bone marrow transplant cost in India',s:['What does it cost in each city?','What changes the cost?','What are the types?','Who may need one?','How do I prepare?'],u:'https://bmtclinic.com/treatment/cost-of-bone-marrow-transplant-in-india/'},
+{t:'guide',k:'Dr. N. K. Magu',id:'limb',h:'Limb lengthening surgery cost in India',s:['What is the surgery?','What is it for?','What does it cost?','How is it done?','Common questions'],u:'https://drnkmagu.com/treatment/limb-lengthening-cost-surgery-in-india'},
+{t:'guide',k:'Medsurge India',id:'neuro',h:'Top 10 neurologists in India',p:'A list page that introduces ten neurologists, one by one, for readers who are looking for a specialist.',g:'Read the list',u:'https://medsurgeindia.com/top-10-neurologist-in-india/'},
+{t:'video',c:'rose',k:'Video',id:'epilepsy',h:'Epilepsy',g:'Watch on YouTube',u:'https://youtu.be/BHo3UkI2-H8'},
+{t:'video',c:'rose',k:'Video',id:'limbvid',h:'Limb lengthening surgery',g:'Watch on YouTube',u:'https://youtu.be/s2qK-Wv7zFY'},
+{t:'video',c:'rose',k:'Podcast',id:'ivf',h:'Cost of IVF in India',g:'Listen on YouTube',u:'https://youtu.be/vzgWWzG7vhc'}];
+const top2=v.top||['quest','review'];
+const at=w=>top2.includes(w.id)?top2.indexOf(w.id):2+kinds.indexOf(w.t);
+work=work.map((w,i)=>[w,i]).sort((a,b)=>at(a[0])-at(b[0])||a[1]-b[1]).map(x=>x[0]);
+top2.forEach((i,n)=>Object.assign(work.find(w=>w.id==i),{big:1,c:['violet','amber'][n]}));
 $('cards').innerHTML=work.map(w=>`<a class="card ${w.big?'big':''} ${w.c||''}" data-t="${w.t}" href="${w.u}">${w.t=='video'?'<svg class="play" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#24124d"/><path d="M22 17l18 11-18 11z" fill="#ffb52e"/></svg>':''}<span class="kind">${w.k}</span><h3>${w.h}</h3>${w.p?`<p>${w.p}</p>`:''}${w.f?`<ul class="facts">${w.f.map(f=>`<li><b>${f[0]}</b><span>${f[1]}</span></li>`).join('')}</ul>`:''}${w.s?`<ol class="path">${w.s.map(s=>`<li>${s}</li>`).join('')}</ol>`:''}<span class="go">${w.g||'Read the guide'} ${arrow}</span></a>`).join('');
 $('filters').innerHTML=Object.entries(types).map(([k,v])=>`<button type="button" id="f-${k}" data-f="${k}" aria-pressed="${k=='all'}">${v}</button>`).join('');
 const pick=f=>{for(const b of $('filters').children)b.setAttribute('aria-pressed',b.dataset.f==f);for(const c of $('cards').children)c.hidden=f!='all'&&c.dataset.t!=f};
 $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.f)});
 const n=t=>work.filter(w=>w.t==t).length;
-const cols=[['guide',210,225,122,'#ffc4d6',['Patient','guides']],['video',392,390,102,'#ff86a6',['Video and','podcast']],['learn',412,180,86,'#ffb52e',['E-learning']],['research',203,430,82,'#fff',['Research']]];
+const look={guide:['#ffc4d6',v.names?.guide?.split(' ')||['Patient','guides']],video:['#ff86a6',['Video and','podcast']],learn:['#ffb52e',['E-learning']],research:['#fff',['Research']]};
+const slots=[[210,225,122],[392,390,102],[412,180,86],[203,430,82]];
+const cols=(v.dish||['guide','video','learn','research']).map((t,i)=>[t,...slots[i],...look[t]]);
 $('cols').innerHTML=cols.map(([t,x,y,r,c,l])=>`<a href="#work" data-f="${t}" aria-label="${types[t]}, ${n(t)}"><g class="c"><circle cx="${x+5}" cy="${y+8}" r="${r}" fill="#24124d" opacity=".5"/><circle class="b" cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x}" cy="${y}" r="${r-11}" fill="none" stroke="#24124d" stroke-opacity=".16" stroke-width="4"/><circle cx="${x}" cy="${y}" r="${r-22}" fill="#fff" opacity=".18"/>${l.map((s,i)=>`<text x="${x}" y="${y+(i-l.length/2)*30+18}">${s}</text>`).join('')}<text class="n" x="${x}" y="${y+l.length*15+20}">${n(t)}</text></g></a>`).join('');
 $('dots').innerHTML=[[300,85,14,'#ff86a6'],[335,112,8,'#ffb52e'],[86,350,15,'#ffb52e'],[112,378,8,'#ffc4d6'],[304,502,16,'#ffc4d6'],[338,526,7,'#fff'],[518,268,13,'#ffc4d6'],[528,304,7,'#ff86a6'],[88,410,6,'#fff']].map(d=>`<circle cx="${d[0]}" cy="${d[1]}" r="${d[2]}" fill="${d[3]}"/>`).join('');
 $('cols').addEventListener('click',e=>{const a=e.target.closest('a');if(a)pick(a.dataset.f)});
@@ -137,12 +148,13 @@ $('jobs').innerHTML=[
 ['Web Content Writer','Freelance','Apr 2026 – Jul 2026',['Planned and wrote SEO blogs and website pages around search intent.','Created landing pages shaped by audience behaviour and business goals.','Managed Reddit and Quora communities.']],
 ['Content Writer & Social Media Specialist','Medsurge India','Sep 2024 – Apr 2026',['Wrote SEO blogs and website content for three healthcare brands.','Created landing pages that explained medical topics in plain language.','Wrote podcast scripts, social media content, marketing copy and eBooks.']]
 ].map(j=>`<article class="job"><div><h3>${j[0].replace('&','&amp;')}</h3><span>${j[1]}<br>${j[2]}</span></div><ul>${j[3].map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
-$('facts').innerHTML=[
+const facts=[
 ['Education',['MSc Microbiology, University of Delhi, 2024','BSc (Honours) Microbiology, Shaheed Rajguru College of Applied Sciences for Women, 2022']],
-['Writing and SEO',['Articles, medical and healthcare content, landing pages, social media, scripts','Keyword research and on-page SEO']],
-['Learning design',['Storyboarding, learning objectives, assessments, microlearning','ADDIE, SAM, Bloom’s Taxonomy, Kirkpatrick Model']],
+['Writing and SEO',v.skills||['Articles, medical and healthcare content, landing pages, social media, scripts','Keyword research and on-page SEO']],
+['Learning design',v.learning||['Storyboarding, learning objectives, assessments, microlearning','ADDIE, SAM, Bloom’s Taxonomy, Kirkpatrick Model']],
 ['Tools',['Articulate Storyline 360, Rise 360, Camtasia, Vyond','Figma, Canva, WordPress, Notion, PowerPoint, Excel']]
-].map(f=>`<div><h3>${f[0]}</h3><ul>${f[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+];
+$('facts').innerHTML=(v.facts||[0,1,2,3]).map(i=>facts[i]).map(f=>`<div><h3>${f[0]}</h3><ul>${f[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 $('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('jayabahaduri2244@gmail.com');e.target.textContent='Email copied'}catch{getSelection().selectAllChildren($('mail'));e.target.textContent='Email selected, press copy'}setTimeout(()=>e.target.textContent='Copy email',2500)});
 }
 </script></body></html>
